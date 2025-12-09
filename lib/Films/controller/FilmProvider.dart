@@ -1,0 +1,17 @@
+import 'package:exercicio5/Films/model/model.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
+
+final filmsProvider = FutureProvider<List<Filme>>((ref) async {
+  final response = await http.get(Uri.parse('https://ghibliapi.vercel.app/films'));
+  if (response.statusCode == 200) {
+    final List<dynamic> data = json.decode(response.body);
+    return data.map((json) => Filme.fromJson(json)).toList();
+  } else {
+    throw Exception('Erro ao carregar filmes');
+  }
+});
+
+
